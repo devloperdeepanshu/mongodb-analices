@@ -1,4 +1,8 @@
-const API_BASE = (process.env.REACT_APP_API_URL || '/api').replace(/\/$/, '');
+const DEFAULT_API_URL = 'https://mongodb-analices-backend.onrender.com/api';
+const API_BASE = (process.env.REACT_APP_API_URL || DEFAULT_API_URL).replace(
+  /\/+$/,
+  ''
+);
 const ADMIN_KEY_STORAGE_KEY = 'mongo_storage_admin_key';
 
 export function getStoredAdminKey() {

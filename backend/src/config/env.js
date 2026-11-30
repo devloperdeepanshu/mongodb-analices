@@ -13,7 +13,10 @@ const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   mongodbUri: (process.env.MONGODB_URI || '').trim(),
   mongodbDbName: (process.env.MONGODB_DB_NAME || '').trim() || undefined,
-  corsOrigins: (process.env.CORS_ORIGIN || 'http://localhost:3000')
+  corsOrigins: (
+    process.env.CORS_ORIGIN ||
+    'https://mongodb-analices.onrender.com,http://localhost:3000'
+  )
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
