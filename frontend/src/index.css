@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    @apply bg-atlas-canvasLight text-atlas-midnight transition-colors duration-200;
+  }
+
+  html.dark body {
+    @apply bg-atlas-midnight text-slate-100;
+  }
+}
+
+@layer components {
+  .atlas-card {
+    @apply rounded-xl border border-atlas-borderLight bg-white shadow-atlas transition-colors duration-200;
+  }
+
+  html.dark .atlas-card {
+    @apply border-atlas-borderDark bg-atlas-cardDark shadow-atlasDark;
+  }
+
+  .atlas-input {
+    @apply w-full rounded-lg border border-atlas-borderLight bg-white px-3.5 py-2 text-sm text-atlas-midnight placeholder-slate-400 outline-none transition focus:border-atlas-forest focus:ring-2 focus:ring-atlas-green/25;
+  }
+
+  html.dark .atlas-input {
+    @apply border-atlas-borderDark bg-atlas-midnight text-slate-100 placeholder-slate-500 focus:border-atlas-green focus:ring-atlas-green/20;
+  }
+
+  .atlas-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-atlas-forest px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#00543B] focus:outline-none focus:ring-2 focus:ring-atlas-green/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  html.dark .atlas-btn-primary {
+    @apply bg-atlas-green text-atlas-midnight hover:bg-[#00d459];
+  }
+
+  .atlas-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-atlas-borderLight bg-white px-3.5 py-2 text-sm font-medium text-atlas-midnight transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-atlas-green/30 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  html.dark .atlas-btn-secondary {
+    @apply border-atlas-borderDark bg-atlas-slate text-slate-100 hover:bg-[#183545];
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(136, 147, 151, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(136, 147, 151, 0.55);
+}
